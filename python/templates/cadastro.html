@@ -1,0 +1,51 @@
+<!-- templates/cadastro.html -->
+{% extends "base.html" %}
+
+{% block title %}Cadastro{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 500px; margin: 0 auto;">
+    <div class="card-header">
+        <h1>Cadastro</h1>
+        <p>Crie sua conta gratuitamente</p>
+    </div>
+    <div class="card-body">
+        <form method="POST" action="{{ url_for('cadastro') }}" id="formCadastro">
+            <div class="form-group">
+                <label for="nome">Nome completo</label>
+                <input type="text" id="nome" name="nome" required placeholder="Digite seu nome completo">
+            </div>
+            <div class="form-group">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" name="email" required placeholder="seu@email.com">
+            </div>
+            <div class="form-group">
+                <label for="senha">Senha</label>
+                <input type="password" id="senha" name="senha" required placeholder="Mínimo 8 caracteres">
+                <small style="color: #666; font-size: 0.8rem;">A senha deve ter: 8+ caracteres, 1 maiúscula, 1 minúscula, 1 número</small>
+            </div>
+            <div class="form-group">
+                <label for="confirmar_senha">Confirmar senha</label>
+                <input type="password" id="confirmar_senha" name="confirmar_senha" required placeholder="Confirme sua senha">
+            </div>
+            <button type="submit" class="btn btn-primary">Cadastrar</button>
+        </form>
+    </div>
+    <div class="card-footer">
+        <p>Já tem uma conta? <a href="{{ url_for('login') }}">Faça login</a></p>
+        <p><a href="{{ url_for('index') }}">Voltar para home</a></p>
+    </div>
+</div>
+
+<script>
+document.getElementById('formCadastro').addEventListener('submit', function(e) {
+    var senha = document.getElementById('senha').value;
+    var confirmar = document.getElementById('confirmar_senha').value;
+    
+    if (senha !== confirmar) {
+        e.preventDefault();
+        alert('As senhas não coincidem!');
+    }
+});
+</script>
+{% endblock %}

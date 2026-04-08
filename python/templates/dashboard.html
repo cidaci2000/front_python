@@ -1,0 +1,38 @@
+<!-- templates/dashboard.html -->
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="navbar">
+    <a href="#" class="navbar-brand">Sistema Login</a>
+    <div class="navbar-menu">
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('logout') }}">Sair</a>
+    </div>
+</div>
+
+<div class="welcome-card">
+    <h2>Bem-vindo, {{ nome }}! 👋</h2>
+    <p>Que bom ter você de volta ao sistema.</p>
+</div>
+
+<div class="info-grid">
+    <div class="info-card">
+        <h3>📧 Seu E-mail</h3>
+        <p>{{ email }}</p>
+    </div>
+    <div class="info-card">
+        <h3>📅 Último Acesso</h3>
+        <p>Hoje, {{ now|default('agora mesmo') }}</p>
+    </div>
+    <div class="info-card">
+        <h3>🔒 Status</h3>
+        <p>Conta ativa e protegida</p>
+    </div>
+    <div class="info-card">
+        <h3>🎯 Dicas</h3>
+        <p>Mantenha sua senha segura</p>
+    </div>
+</div>
+{% endblock %}

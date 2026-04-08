@@ -1,0 +1,22 @@
+<!-- templates/index.html -->
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h1>Sistema de Login</h1>
+        <p>Bem-vindo ao sistema de autenticação</p>
+    </div>
+    <div class="card-body">
+        <div style="text-align: center;">
+            <h2>Escolha uma opção</h2>
+            <div style="display: flex; gap: 20px; justify-content: center; margin-top: 30px;">
+                <a href="{{ url_for('login') }}" class="btn btn-primary" style="width: auto; padding: 12px 40px;">Login</a>
+                <a href="{{ url_for('cadastro') }}" class="btn btn-primary" style="width: auto; padding: 12px 40px; background: linear-gradient(135deg, #06d6a0, #118ab2);">Cadastrar</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
